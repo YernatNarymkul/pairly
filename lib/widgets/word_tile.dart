@@ -50,9 +50,9 @@ class WordTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 72),
+            constraints: const BoxConstraints(minHeight: 84),
             alignment: Alignment.center,
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+            padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: border),
@@ -63,7 +63,7 @@ class WordTile extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.fromLTRB(4, 0, 16, 0),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -98,8 +98,8 @@ class WordTile extends StatelessWidget {
                 ),
                 if (state == WordVisual.matched)
                   const Positioned(
-                    top: 0,
-                    right: 0,
+                    top: 2,
+                    right: 2,
                     child:
                         Icon(Icons.check, size: 14, color: PairlyColors.sageFg),
                   ),

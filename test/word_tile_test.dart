@@ -10,7 +10,7 @@ void main() {
       'think – thought – thought',
       'begin – began – begun',
       'choose – chose – chosen',
-      'read – read [red] – read [red]',
+      'read – read – read',
     ];
 
     await tester.pumpWidget(
@@ -44,7 +44,7 @@ void main() {
       expect(find.text(text), findsOneWidget);
       final tile = tester.getSize(find.widgetWithText(WordTile, text));
       expect(tile.width, 156);
-      expect(tile.height, lessThan(108), reason: text);
+      expect(tile.height, lessThan(120), reason: text);
     }
   });
 
@@ -84,6 +84,45 @@ void main() {
 
     final tile = tester.getSize(find.byType(WordTile));
     expect(tile.width, 156);
-    expect(tile.height, lessThan(108));
+    expect(tile.height, lessThan(120));
+  });
+
+  testWidgets('english tiles show forms above smaller transcription',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 156,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WordTile(
+                    text: 'be – was/were – been',
+                    subtitle: '[би – уоз/уэ – бин]',
+                    state: WordVisual.idle,
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('be – was/were – been'), findsOneWidget);
+    expect(find.text('[би – уоз/уэ – бин]'), findsOneWidget);
+
+    final english = tester.widget<Text>(find.text('be – was/were – been'));
+    final pron = tester.widget<Text>(find.text('[би – уоз/уэ – бин]'));
+    expect(english.style?.fontSize, 15);
+    expect(pron.style?.fontSize, 15 * 0.7);
+
+    final tile = tester.getSize(find.byType(WordTile));
+    expect(tile.width, 156);
+    expect(tile.height, lessThan(120));
   });
 }

@@ -306,6 +306,7 @@ class _PlayScreenState extends State<PlayScreen> {
                         for (final word in _english) ...[
                           WordTile(
                             text: word.en,
+                            subtitle: word.pron,
                             state: _visual(word.id, Side.en),
                             onTap:
                                 _locked ? null : () => _onPick(Side.en, word),
@@ -420,9 +421,22 @@ class _RoundDone extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              word.en,
-                              style: displayStyle(size: 15, height: 1.25),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  word.en,
+                                  style: displayStyle(size: 15, height: 1.25),
+                                ),
+                                Text(
+                                  word.pron,
+                                  style: displayStyle(
+                                    size: 15 * 0.7,
+                                    color: PairlyColors.muted,
+                                    height: 1.15,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           const SizedBox(width: 12),

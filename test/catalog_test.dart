@@ -20,7 +20,12 @@ void main() {
     expect(english, hasLength(50));
     expect(kazakh, hasLength(50));
     expect(russian, hasLength(50));
-    expect(kAllWords.every((w) => w.kz.isNotEmpty && w.ru.isNotEmpty), isTrue);
+    expect(
+      kAllWords.every(
+        (w) => w.kz.isNotEmpty && w.ru.isNotEmpty && w.pron.isNotEmpty,
+      ),
+      isTrue,
+    );
     expect(uniquePool(kAllWords), hasLength(50));
   });
 
@@ -35,7 +40,9 @@ void main() {
     expect(byId['group1-do']?.en, 'do – did – done');
     expect(byId['group1-be']?.en, 'be – was/were – been');
     expect(byId['group1-be']?.kz, 'болу');
-    expect(byId['group5-read']?.en, 'read – read [red] – read [red]');
+    expect(byId['group5-read']?.en, 'read – read – read');
+    expect(byId['group5-read']?.pron, '[рид – рэд – рэд]');
+    expect(byId['group1-be']?.pron, '[би – уоз/уэ – бин]');
     expect(byId['group5-read']?.kz, 'оқу');
   });
 
