@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
           children: [
             Text(
-              'ENGLISH · РУССКИЙ',
+              'ENGLISH · ҚАЗАҚША',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,

@@ -7,13 +7,17 @@ class WordTile extends StatelessWidget {
   const WordTile({
     super.key,
     required this.text,
+    this.subtitle,
     required this.state,
     required this.onTap,
   });
 
   final String text;
+  final String? subtitle;
   final WordVisual state;
   final VoidCallback? onTap;
+
+  static const double _primarySize = 15;
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +50,9 @@ class WordTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 64),
+            constraints: const BoxConstraints(minHeight: 72),
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: border),
@@ -56,15 +60,40 @@ class WordTile extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: displayStyle(
-                    size: 15,
-                    color: fg,
-                    height: 1.2,
+                SizedBox(
+                  width: double.infinity,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          text,
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: displayStyle(
+                            size: _primarySize,
+                            color: fg,
+                            height: 1.2,
+                          ),
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle!,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: displayStyle(
+                              size: _primarySize * 0.7,
+                              color: fg,
+                              height: 1.15,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
                 if (state == WordVisual.matched)

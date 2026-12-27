@@ -251,7 +251,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   const Padding(
                     padding: EdgeInsets.only(bottom: 4),
                     child: Text(
-                      'Слева EN · справа RU',
+                      'Слева EN · справа KZ / RU',
                       style:
                           TextStyle(fontSize: 12, color: PairlyColors.subtle),
                     ),
@@ -284,7 +284,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      'РУССКИЙ',
+                      'ҚАЗАҚША',
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 11,
@@ -321,7 +321,8 @@ class _PlayScreenState extends State<PlayScreen> {
                       children: [
                         for (final word in _russian) ...[
                           WordTile(
-                            text: word.ru,
+                            text: word.kz,
+                            subtitle: word.ru,
                             state: _visual(word.id, Side.ru),
                             onTap:
                                 _locked ? null : () => _onPick(Side.ru, word),
@@ -424,13 +425,26 @@ class _RoundDone extends StatelessWidget {
                               style: displayStyle(size: 15, height: 1.25),
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 12),
                           Flexible(
-                            child: Text(
-                              word.ru,
-                              textAlign: TextAlign.right,
-                              style:
-                                  const TextStyle(color: PairlyColors.muted),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  word.kz,
+                                  textAlign: TextAlign.right,
+                                  style: displayStyle(size: 15, height: 1.2),
+                                ),
+                                Text(
+                                  word.ru,
+                                  textAlign: TextAlign.right,
+                                  style: displayStyle(
+                                    size: 15 * 0.7,
+                                    color: PairlyColors.muted,
+                                    height: 1.15,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

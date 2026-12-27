@@ -10,24 +10,33 @@ void main() {
     }
   });
 
-  test('english forms, russian labels, and ids stay unique', () {
+  test('english forms, kazakh labels, russian labels, and ids stay unique', () {
     final ids = kAllWords.map((w) => w.id).toSet();
     final english = kAllWords.map((w) => w.en.toLowerCase()).toSet();
+    final kazakh = kAllWords.map((w) => w.kz.toLowerCase()).toSet();
     final russian = kAllWords.map((w) => w.ru.toLowerCase()).toSet();
 
     expect(ids, hasLength(50));
     expect(english, hasLength(50));
+    expect(kazakh, hasLength(50));
     expect(russian, hasLength(50));
+    expect(kAllWords.every((w) => w.kz.isNotEmpty && w.ru.isNotEmpty), isTrue);
     expect(uniquePool(kAllWords), hasLength(50));
   });
 
-  test('do and make keep distinct russian labels', () {
+  test('close verb pairs keep distinct kazakh and russian labels', () {
     final byId = {for (final word in kAllWords) word.id: word};
     expect(byId['group1-do']?.ru, 'делать');
     expect(byId['group1-make']?.ru, 'создавать');
+    expect(byId['group1-do']?.kz, 'істеу');
+    expect(byId['group1-make']?.kz, 'жасау');
+    expect(byId['group1-get']?.kz, 'алу');
+    expect(byId['group4-take']?.kz, 'қолға алу');
     expect(byId['group1-do']?.en, 'do – did – done');
     expect(byId['group1-be']?.en, 'be – was/were – been');
+    expect(byId['group1-be']?.kz, 'болу');
     expect(byId['group5-read']?.en, 'read – read [red] – read [red]');
+    expect(byId['group5-read']?.kz, 'оқу');
   });
 
   test('old category slugs are gone', () {

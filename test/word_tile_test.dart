@@ -47,4 +47,43 @@ void main() {
       expect(tile.height, lessThan(108), reason: text);
     }
   });
+
+  testWidgets('translation tiles show kazakh above smaller russian',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 156,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  WordTile(
+                    text: 'рұқсат ету',
+                    subtitle: 'позволять',
+                    state: WordVisual.idle,
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('рұқсат ету'), findsOneWidget);
+    expect(find.text('позволять'), findsOneWidget);
+
+    final kazakh = tester.widget<Text>(find.text('рұқсат ету'));
+    final russian = tester.widget<Text>(find.text('позволять'));
+    expect(kazakh.style?.fontSize, 15);
+    expect(russian.style?.fontSize, 15 * 0.7);
+
+    final tile = tester.getSize(find.byType(WordTile));
+    expect(tile.width, 156);
+    expect(tile.height, lessThan(108));
+  });
 }
