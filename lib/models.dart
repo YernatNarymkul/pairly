@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 
 class Word {
-  const Word({required this.id, required this.en, required this.ru});
+  const Word({
+    required this.id,
+    required this.en,
+    required this.pron,
+    required this.kz,
+    required this.ru,
+  });
 
   final String id;
   final String en;
+  final String pron;
+  final String kz;
   final String ru;
 }
 

@@ -175,6 +175,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 72,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -182,9 +183,14 @@ class _PlayScreenState extends State<PlayScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.title, style: displayStyle(size: 20)),
+            Text(
+              widget.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: displayStyle(size: 18, height: 1.15),
+            ),
             const Text(
-              'Нажмите слово и его перевод',
+              'Нажмите формы глагола и перевод',
               style: TextStyle(fontSize: 12, color: PairlyColors.muted),
             ),
           ],
@@ -202,7 +208,7 @@ class _PlayScreenState extends State<PlayScreen> {
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -245,14 +251,14 @@ class _PlayScreenState extends State<PlayScreen> {
                   const Padding(
                     padding: EdgeInsets.only(bottom: 4),
                     child: Text(
-                      'Слева EN · справа RU',
+                      'Слева EN · справа KZ / RU',
                       style:
                           TextStyle(fontSize: 12, color: PairlyColors.subtle),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               ClipRRect(
                 borderRadius: BorderRadius.circular(99),
                 child: LinearProgressIndicator(
@@ -262,7 +268,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   color: PairlyColors.sage,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -278,7 +284,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      'РУССКИЙ',
+                      'ҚАЗАҚША',
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 11,
@@ -290,7 +296,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -300,27 +306,29 @@ class _PlayScreenState extends State<PlayScreen> {
                         for (final word in _english) ...[
                           WordTile(
                             text: word.en,
+                            subtitle: word.pron,
                             state: _visual(word.id, Side.en),
                             onTap:
                                 _locked ? null : () => _onPick(Side.en, word),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                         ],
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       children: [
                         for (final word in _russian) ...[
                           WordTile(
-                            text: word.ru,
+                            text: word.kz,
+                            subtitle: word.ru,
                             state: _visual(word.id, Side.ru),
                             onTap:
                                 _locked ? null : () => _onPick(Side.ru, word),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                         ],
                       ],
                     ),
@@ -413,11 +421,46 @@ class _RoundDone extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                              child:
-                                  Text(word.en, style: displayStyle(size: 16))),
-                          Text(word.ru,
-                              style:
-                                  const TextStyle(color: PairlyColors.muted)),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  word.en,
+                                  style: displayStyle(size: 19.5, height: 1.2),
+                                ),
+                                Text(
+                                  word.pron,
+                                  style: displayStyle(
+                                    size: 19.5 * 0.7,
+                                    color: PairlyColors.muted,
+                                    height: 1.15,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  word.kz,
+                                  textAlign: TextAlign.right,
+                                  style: displayStyle(size: 19.5, height: 1.2),
+                                ),
+                                Text(
+                                  word.ru,
+                                  textAlign: TextAlign.right,
+                                  style: displayStyle(
+                                    size: 19.5 * 0.7,
+                                    color: PairlyColors.muted,
+                                    height: 1.15,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
