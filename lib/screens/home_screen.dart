@@ -32,7 +32,7 @@ class HomeScreen extends StatelessWidget {
             Text('Pairly', style: displayStyle(size: 48, height: 0.95)),
             const SizedBox(height: 12),
             Text(
-              'Слева английское слово, справа перевод. Нажмите пару — верные слова загорятся зелёным.',
+              'Слева формы глагола, справа перевод. Нажмите пару — верные слова загорятся зелёным.',
               style: TextStyle(
                   fontSize: 16, height: 1.45, color: PairlyColors.muted),
             ),
@@ -263,7 +263,13 @@ class _CategoryTile extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                            child: Text(title, style: displayStyle(size: 18))),
+                          child: Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: displayStyle(size: 17, height: 1.2),
+                          ),
+                        ),
                         Text(
                           '$done/$total',
                           style: const TextStyle(

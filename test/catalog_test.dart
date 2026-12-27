@@ -1,0 +1,39 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pairly/catalog.dart';
+
+void main() {
+  test('catalog has five groups of ten irregular verbs', () {
+    expect(kCategories, hasLength(5));
+    expect(kAllWords, hasLength(50));
+    for (final category in kCategories) {
+      expect(category.words, hasLength(10), reason: category.slug);
+    }
+  });
+
+  test('english forms, russian labels, and ids stay unique', () {
+    final ids = kAllWords.map((w) => w.id).toSet();
+    final english = kAllWords.map((w) => w.en.toLowerCase()).toSet();
+    final russian = kAllWords.map((w) => w.ru.toLowerCase()).toSet();
+
+    expect(ids, hasLength(50));
+    expect(english, hasLength(50));
+    expect(russian, hasLength(50));
+    expect(uniquePool(kAllWords), hasLength(50));
+  });
+
+  test('do and make keep distinct russian labels', () {
+    final byId = {for (final word in kAllWords) word.id: word};
+    expect(byId['group1-do']?.ru, 'делать');
+    expect(byId['group1-make']?.ru, 'создавать');
+    expect(byId['group1-do']?.en, 'do – did – done');
+    expect(byId['group1-be']?.en, 'be – was/were – been');
+    expect(byId['group5-read']?.en, 'read – read [red] – read [red]');
+  });
+
+  test('old category slugs are gone', () {
+    expect(categoryBySlug('basics'), isNull);
+    expect(categoryBySlug('irregular1'), isNull);
+    expect(categoryBySlug('group1')?.words, hasLength(10));
+    expect(categoryBySlug('group5')?.words, hasLength(10));
+  });
+}

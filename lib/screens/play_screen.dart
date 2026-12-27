@@ -175,6 +175,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 72,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -182,9 +183,14 @@ class _PlayScreenState extends State<PlayScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.title, style: displayStyle(size: 20)),
+            Text(
+              widget.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: displayStyle(size: 18, height: 1.15),
+            ),
             const Text(
-              'Нажмите слово и его перевод',
+              'Нажмите формы глагола и перевод',
               style: TextStyle(fontSize: 12, color: PairlyColors.muted),
             ),
           ],
@@ -413,11 +419,20 @@ class _RoundDone extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                              child:
-                                  Text(word.en, style: displayStyle(size: 16))),
-                          Text(word.ru,
+                            child: Text(
+                              word.en,
+                              style: displayStyle(size: 15, height: 1.25),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              word.ru,
+                              textAlign: TextAlign.right,
                               style:
-                                  const TextStyle(color: PairlyColors.muted)),
+                                  const TextStyle(color: PairlyColors.muted),
+                            ),
+                          ),
                         ],
                       ),
                     ),
