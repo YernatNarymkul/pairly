@@ -208,7 +208,7 @@ class _PlayScreenState extends State<PlayScreen> {
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -258,7 +258,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               ClipRRect(
                 borderRadius: BorderRadius.circular(99),
                 child: LinearProgressIndicator(
@@ -268,7 +268,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   color: PairlyColors.sage,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -296,7 +296,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -311,12 +311,12 @@ class _PlayScreenState extends State<PlayScreen> {
                             onTap:
                                 _locked ? null : () => _onPick(Side.en, word),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                         ],
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       children: [
@@ -328,7 +328,7 @@ class _PlayScreenState extends State<PlayScreen> {
                             onTap:
                                 _locked ? null : () => _onPick(Side.ru, word),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                         ],
                       ],
                     ),
@@ -426,12 +426,12 @@ class _RoundDone extends StatelessWidget {
                               children: [
                                 Text(
                                   word.en,
-                                  style: displayStyle(size: 15, height: 1.25),
+                                  style: displayStyle(size: 19.5, height: 1.2),
                                 ),
                                 Text(
                                   word.pron,
                                   style: displayStyle(
-                                    size: 15 * 0.7,
+                                    size: 19.5 * 0.7,
                                     color: PairlyColors.muted,
                                     height: 1.15,
                                   ),
@@ -447,13 +447,13 @@ class _RoundDone extends StatelessWidget {
                                 Text(
                                   word.kz,
                                   textAlign: TextAlign.right,
-                                  style: displayStyle(size: 15, height: 1.2),
+                                  style: displayStyle(size: 19.5, height: 1.2),
                                 ),
                                 Text(
                                   word.ru,
                                   textAlign: TextAlign.right,
                                   style: displayStyle(
-                                    size: 15 * 0.7,
+                                    size: 19.5 * 0.7,
                                     color: PairlyColors.muted,
                                     height: 1.15,
                                   ),

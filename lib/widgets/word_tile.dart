@@ -17,7 +17,8 @@ class WordTile extends StatelessWidget {
   final WordVisual state;
   final VoidCallback? onTap;
 
-  static const double _primarySize = 15;
+  static const double primarySize = 19.5;
+  static const double secondarySize = primarySize * 0.7;
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +51,9 @@ class WordTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 84),
+            constraints: const BoxConstraints(minHeight: 82),
             alignment: Alignment.center,
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+            padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: border),
@@ -63,7 +64,7 @@ class WordTile extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 0, 16, 0),
+                    padding: const EdgeInsets.fromLTRB(2, 0, 12, 0),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -71,25 +72,20 @@ class WordTile extends StatelessWidget {
                           text,
                           textAlign: TextAlign.center,
                           maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
+                          overflow: TextOverflow.visible,
                           style: displayStyle(
-                            size: _primarySize,
+                            size: primarySize,
                             color: fg,
-                            height: 1.2,
+                            height: 1.12,
                           ),
                         ),
                         if (subtitle != null) ...[
                           const SizedBox(height: 2),
-                          Text(
-                            subtitle!,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: displayStyle(
-                              size: _primarySize * 0.7,
-                              color: fg,
-                              height: 1.15,
-                            ),
+                          _FittedLine(
+                            text: subtitle!,
+                            size: secondarySize,
+                            color: fg,
+                            height: 1.1,
                           ),
                         ],
                       ],
@@ -98,13 +94,48 @@ class WordTile extends StatelessWidget {
                 ),
                 if (state == WordVisual.matched)
                   const Positioned(
-                    top: 2,
-                    right: 2,
+                    top: 1,
+                    right: 1,
                     child:
                         Icon(Icons.check, size: 14, color: PairlyColors.sageFg),
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FittedLine extends StatelessWidget {
+  const _FittedLine({
+    required this.text,
+    required this.size,
+    required this.color,
+    required this.height,
+  });
+
+  final String text;
+  final double size;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          softWrap: false,
+          style: displayStyle(
+            size: size,
+            color: color,
+            height: height,
           ),
         ),
       ),

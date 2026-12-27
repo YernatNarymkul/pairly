@@ -79,8 +79,8 @@ void main() {
 
     final kazakh = tester.widget<Text>(find.text('рұқсат ету'));
     final russian = tester.widget<Text>(find.text('позволять'));
-    expect(kazakh.style?.fontSize, 15);
-    expect(russian.style?.fontSize, 15 * 0.7);
+    expect(kazakh.style?.fontSize, 19.5);
+    expect(russian.style?.fontSize, 19.5 * 0.7);
 
     final tile = tester.getSize(find.byType(WordTile));
     expect(tile.width, 156);
@@ -118,8 +118,8 @@ void main() {
 
     final english = tester.widget<Text>(find.text('be – was/were – been'));
     final pron = tester.widget<Text>(find.text('[би – уоз/уэ – бин]'));
-    expect(english.style?.fontSize, 15);
-    expect(pron.style?.fontSize, 15 * 0.7);
+    expect(english.style?.fontSize, 19.5);
+    expect(pron.style?.fontSize, 19.5 * 0.7);
 
     final tile = tester.getSize(find.byType(WordTile));
     expect(tile.width, 156);
